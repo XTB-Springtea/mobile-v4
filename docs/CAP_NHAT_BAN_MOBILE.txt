@@ -1,0 +1,16 @@
+CAP_NHAT_BAN_MOBILE - 2026-06-25
+
+Da them ban mobile cho XTB-Springtea:
+
+1. Them file mobile.html de mo truc tiep tren dien thoai.
+2. index.html cung tu nhan dien man hinh dien thoai va bat che do mobile.
+3. Su dung visualViewport de tu fix chieu cao that tren iPhone/Android, han che loi thanh dia chi trinh duyet lam che chart.
+4. Tu dong dong watchlist khi vao bang dien thoai de chart co dien tich hien thi lon hon.
+5. RSI tu dong co gian theo ty le man hinh doc/ngang, van giu dong bo thoi gian voi chart gia.
+6. Cac thanh topbar/toolbar chuyen thanh dang cuon ngang de khong vo layout tren man hinh nho.
+7. Backtest va cai dat Baseline chuyen thanh panel phu hop man hinh dien thoai.
+
+Khuyen nghi su dung:
+- Tren dien thoai: mo mobile.html.
+- Neu mo index.html bang dien thoai, web cung tu dong chuyen sang che do mobile.
+- Neu upload hosting, upload toan bo thu muc, khong chi upload rieng mobile.html.

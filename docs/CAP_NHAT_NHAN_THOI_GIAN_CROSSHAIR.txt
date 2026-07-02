@@ -1,0 +1,5 @@
+Cập nhật nhãn thời gian cho đường dóng crosshair.
+
+- Khi mở khung từ 1D trở lên: hiển thị ngày/tháng/năm, ví dụ 25/06/2026.
+- Khi mở khung nhỏ hơn 1D: hiển thị giờ:phút theo UTC+7, ví dụ 09:30.
+- Nhãn đi theo đường dóng dọc chung giữa chart giá và RSI.

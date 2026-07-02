@@ -1,0 +1,5 @@
+Cập nhật 2026-06-25
+- Thêm menu chuột phải trong vùng chart giá/RSI.
+- Tùy chọn: Xóa tất cả công cụ vẽ.
+- Xóa đồng thời hình vẽ trên chart giá và panel RSI.
+- Menu hiển thị số lượng công cụ vẽ hiện có; nếu không có gì để xóa thì nút bị vô hiệu hóa.

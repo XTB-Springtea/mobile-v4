@@ -1,0 +1,6 @@
+Cap nhat 2026-06-25
+- Giu nguyen duong dong doc dang net cham manh.
+- Bo sung duong dong ngang dang net cham manh theo vi tri chuot.
+- Khi re chuot tren chart gia, hien nhan gia tai vi tri duong ngang.
+- Khi re chuot tren RSI, hien nhan gia tri chi bao RSI tai vi tri duong ngang.
+- Van an cham tron marker tren cac duong chi bao.

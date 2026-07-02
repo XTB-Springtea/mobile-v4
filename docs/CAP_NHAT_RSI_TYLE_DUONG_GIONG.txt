@@ -1,0 +1,18 @@
+CẬP NHẬT RSI / CHART - 25/06/2026
+
+1. Đã sửa cách co giãn giữa chart giá và RSI:
+   - RSI không còn giữ chiều cao pixel cố định khi thay đổi kích thước cửa sổ.
+   - Chiều cao RSI được lưu theo tỷ lệ so với vùng chart tổng.
+   - Khi mở/ẩn danh sách coin, đổi kích thước trình duyệt hoặc full màn hình, chart giá và RSI tự resize lại đồng bộ.
+
+2. Đã giữ đồng bộ trục thời gian:
+   - Khi co giãn, range đang xem được giữ lại.
+   - Chart giá và RSI được ép về cùng visible logical range để nến và RSI thẳng hàng theo thời gian.
+
+3. Đã thêm đường gióng dọc chung:
+   - Khi rê chuột trong vùng chart, có một đường dọc chạy xuyên từ chart giá xuống RSI.
+   - Đường này giúp kiểm tra đúng cây nến tương ứng giữa chart giá và RSI.
+
+4. Vẫn giữ chức năng kéo thanh chia RSI:
+   - Kéo thanh nằm giữa chart giá và RSI để đổi tỷ lệ RSI.
+   - Tỷ lệ này sẽ được lưu lại cho lần mở sau.

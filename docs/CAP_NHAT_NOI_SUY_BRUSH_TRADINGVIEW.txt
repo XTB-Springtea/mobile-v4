@@ -1,0 +1,5 @@
+Cập nhật brush/freehand
+- Nội suy thêm điểm khi rê chuột nhanh để nét không bị thưa và gấp khúc.
+- Lọc nhiễu điểm nhỏ, làm mượt bằng Chaikin + quadratic curve.
+- Áp dụng cho brush trên chart giá và brush trên RSI.
+- Nét vẽ giữ màu đang chọn trong công cụ vẽ tự do.

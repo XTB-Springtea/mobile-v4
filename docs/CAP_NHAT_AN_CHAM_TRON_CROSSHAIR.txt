@@ -1,0 +1,5 @@
+Cap nhat 2026-06-25
+- Loai bo cham tron khi re chuot tren cac duong chi bao RSI/EMA/WMA va cac line series khac.
+- Tat crosshair mac dinh cua Lightweight Charts de tranh hien thi 2 duong doc.
+- Giu lai 1 duong dong doc chung xuyen suot tu chart gia xuong RSI.
+- Doi style duong dong thanh net dut mong de de nhin hon.

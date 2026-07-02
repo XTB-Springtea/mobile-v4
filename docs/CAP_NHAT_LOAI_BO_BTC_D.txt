@@ -1,0 +1,6 @@
+CẬP NHẬT LOẠI BỎ BTC.D
+
+1) Đã loại bỏ BTC.D khỏi danh sách coin mặc định.
+2) Đã loại bỏ nhánh xử lý BTC.D theo CoinGecko trong watchlist để tránh lỗi không hiển thị biểu đồ.
+3) Danh sách mặc định hiện còn: BTC, ETH, SOL, BNB.
+4) Nếu trình duyệt vẫn hiện BTC.D do localStorage cũ, hãy xóa BTC.D bằng nút x trong danh sách hoặc xóa cache/localStorage của website.

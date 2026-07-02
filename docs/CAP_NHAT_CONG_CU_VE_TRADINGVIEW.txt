@@ -1,0 +1,5 @@
+Cập nhật công cụ vẽ theo TradingView
+- Công cụ H chuyển thành Horizontal Ray: bắt đầu tại vị trí bấm chuột, kéo ngang sang phải.
+- Horizontal Ray dùng nét chấm tròn mảnh màu cam, có nhãn giá ở chart giá hoặc nhãn giá trị RSI ở panel RSI.
+- Công cụ V chuyển thành Vertical Line: nét chấm tròn mảnh màu cam, dóng dọc từ chart giá xuống RSI.
+- Vertical Line có nhãn thời gian theo khung đang mở: H12 trở xuống hiển thị giờ + ngày/tháng, D/2D/3D hiển thị ngày/tháng/năm, W/2W/M hiển thị năm.

@@ -1,0 +1,6 @@
+Cap nhat 2026-06-25
+- Tang muc noi suy cua cong cu ve tu do Brush: buoc noi suy nho hon va toi da nhieu diem hon khi re chuot nhanh.
+- Giam he so bam sat diem tho de net ve co do tre mem hon, bot gap khuc.
+- Bo sung loc Gaussian va Chaikin nhieu vong truoc khi ve.
+- Doi cach render sang Catmull-Rom/Bezier voi tension cao hon de duong cong co ban kinh lon va mem hon.
+- Ap dung cho brush tren chart gia va brush tren RSI.

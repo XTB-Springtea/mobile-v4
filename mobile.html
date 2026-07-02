@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi" class="xtb-force-mobile">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="description" content="XTB-Springtea mobile realtime chart with RSI, Binance data and backtest."/>
+  <meta name="theme-color" content="#131722"/>
+  <title>XTB-Springtea | Mobile Chart</title>
+  <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20260627_no_tv_logo_v1"/>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg"/>
+  <link rel="manifest" href="site.webmanifest"/>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="logo">XTB-SPRINGTEA</div>
+    <div id="tfButtons" class="timeframes topbar-timeframes"></div><button id="tfSettingsBtn" class="btn tf-settings-btn" type="button" title="Thêm / bớt khung thời gian">⚙ TF</button>
+
+    <div id="symbolTitle" class="symbol-title">BTC/USD</div><div id="mainPrice" class="price">$--</div><div id="mainChange" class="change">--%</div>
+    <div class="status"><span id="wsDot" class="dot"></span><span id="wsStatus">Đang kết nối...</span><span id="clock"></span></div>
+  </header>
+  <nav class="toolbar">
+    <div class="legend"><div id="drawingToolsMount" class="drawing-tools-inline"></div><div class="divider drawing-divider"></div>
+      <label class="toggle ma-combo" data-indicator="emaPrice" title="Bật/tắt EMA trên giá, sửa số để đổi chu kỳ"><i class="ema"></i><span id="emaPriceToggleLabel">EMA</span><input id="emaPriceLength" type="number" value="9" min="1" max="1000" step="1" aria-label="Chu kỳ EMA trên giá"/><em>giá</em></label>
+      <label class="toggle ma-combo" data-indicator="wmaPrice" title="Bật/tắt WMA trên giá, sửa số để đổi chu kỳ"><i class="wma"></i><span id="wmaPriceToggleLabel">WMA</span><input id="wmaPriceLength" type="number" value="45" min="1" max="1000" step="1" aria-label="Chu kỳ WMA trên giá"/><em>giá</em></label>
+      <button class="toggle" data-indicator="bollinger"><i class="bb"></i>BB20</button>
+      <button class="toggle active" data-indicator="volume"><i class="vol"></i>Volume</button>
+      <button class="toggle active" data-indicator="vwap"><i class="vwap"></i>VWAP</button>
+      <select id="vwapAnchor" class="vwap-select"><option value="W">VWAP W</option><option value="M" selected>VWAP M</option><option value="12M">VWAP 12M</option></select>
+      <button class="toggle" data-indicator="baselineFast"><i class="baseline-fast"></i><span id="blFastToggleLabel">BL 50</span></button>
+      <button class="toggle" data-indicator="baselineSlow"><i class="baseline-slow"></i><span id="blSlowToggleLabel">BL 200</span></button><button id="openBlSettings" class="btn">Cài đặt BL</button>
+      <button class="toggle active" data-indicator="rsi"><i class="rsi"></i>RSI14</button>
+      <button class="toggle active" data-indicator="rsiEma"><i class="rsi-ema"></i>RSI EMA9</button>
+      <button class="toggle active" data-indicator="rsiWma"><i class="rsi-wma"></i>RSI WMA45</button>
+      <button id="toggleBacktest" class="btn primary">Backtest</button><button id="captureChart" class="btn" title="Copy ảnh toàn bộ chart">📷</button><button id="resetView" class="btn">Reset chart</button><button id="toggleFullscreen" class="btn icon-btn" title="Full màn hình">⛶</button>
+    </div>
+  </nav>
+  <section class="value-strip">
+    <span><span id="emaPriceValueLabel">EMA9</span>: <b id="vEmaPrice" class="ema-text">--</b></span><span><span id="wmaPriceValueLabel">WMA45</span>: <b id="vWmaPrice" class="wma-text">--</b></span><span>BB20: <b id="vBbUpper" class="bb-upper-text">--</b> / <b id="vBbMiddle" class="bb-middle-text">--</b> / <b id="vBbLower" class="bb-lower-text">--</b></span><span>Volume: <b id="vVolume" class="vol-text">--</b></span><span>Vol MA20: <b id="vVolumeMa20" class="vol-ma-text">--</b></span><span>VWAP <b id="vVwapAnchor" class="vwap-text">M</b>: <b id="vVwap" class="vwap-text">--</b></span><span class="bl-value-item"><b id="blFastValueLabel" class="baseline-fast-text">BL 50</b>: <b id="vBaselineFast" class="baseline-fast-text">--</b></span><span class="bl-value-item"><b id="blSlowValueLabel" class="baseline-slow-text">BL 200</b>: <b id="vBaselineSlow" class="baseline-slow-text">--</b></span><span>RSI14: <b id="vRsi" class="rsi-text">--</b></span><span>RSI EMA9: <b id="vRsiEma" class="rsi-ema-text">--</b></span><span>RSI WMA45: <b id="vRsiWma" class="rsi-wma-text">--</b></span><span>OHLC: <b id="vOhlc" class="ohlc-text">--</b></span><span>BL trạng thái: <b id="vBlStatus" class="status-text">--</b></span>
+  </section>
+  <div id="workspace" class="workspace watchlist-open">
+    <main class="chart-layout">
+      <section class="chart-panel"><div id="priceChart"></div></section>
+      <div id="rsiResizeHandle" class="rsi-resize-handle" title="Kéo để đổi chiều cao RSI"></div>
+      <section class="chart-panel"><div id="rsiChart"></div></section>
+    </main>
+    <div id="watchlistResizeHandle" class="watchlist-resize-handle" title="Kéo để đổi độ rộng danh sách coin"></div>
+    <aside id="watchlistSidebar" class="watchlist-sidebar">
+      <div class="watchlist-head"><b>Danh sách coin</b><button id="watchlistClose" class="btn" type="button">Ẩn</button></div>
+      <div class="watchlist-add">
+        <input id="symbolInput" class="watchlist-input" value="BTCUSDT" placeholder="VD: XRP, EUR hoặc XRPUSDT" />
+        <button id="addSymbol" class="btn watchlist-add-btn" type="button">+ Thêm</button>
+      </div>
+      <div id="watchlistItems" class="watchlist-items"></div>
+      <div class="watchlist-foot">Nhập mã coin hoặc tiền tệ và bấm “+ Thêm” để đưa vào danh sách.</div>
+    </aside>
+    <button id="watchlistToggle" class="watchlist-toggle" type="button" title="Ẩn/hiện danh sách coin">▸ Coin</button>
+  </div>
+
+  <aside id="blSettingsPanel" class="bl-settings-panel">
+    <div class="bt-head"><b>Cài đặt Baseline JMA</b><button id="closeBlSettings" class="btn">Đóng</button></div>
+    <div class="bl-settings-grid">
+      <div class="bl-settings-title baseline-fast-text">BL ngắn</div>
+      <label>Length<input id="blFastLength" type="number" value="50" min="1" step="1"/></label>
+      <label>Phase<input id="blFastPhase" type="number" value="5" min="-100" max="100" step="0.1"/></label>
+      <label>Power<input id="blFastPower" type="number" value="2" min="1" step="1"/></label>
+      <div class="bl-settings-title baseline-slow-text">BL dài</div>
+      <label>Length<input id="blSlowLength" type="number" value="200" min="1" step="1"/></label>
+      <label>Phase<input id="blSlowPhase" type="number" value="0" min="-100" max="100" step="0.1"/></label>
+      <label>Power<input id="blSlowPower" type="number" value="2" min="1" step="1"/></label>
+      <div class="bl-settings-actions">
+        <button id="applyBlSettings" class="btn primary">Áp dụng</button>
+        <button id="resetBlSettings" class="btn">Mặc định 50/200</button>
+      </div>
+      <p class="bl-settings-note">Thông số được lưu trên trình duyệt. Công thức JMA giữ theo file Baseline gốc: Length, Phase, Power, Source = Close.</p>
+    </div>
+  </aside>
+  <aside id="backtestPanel" class="backtest-panel">
+    <div class="bt-head"><b>Backtest</b><button id="closeBacktest" class="btn">Đóng</button></div>
+    <div class="bt-grid">
+      <label>Chiến lược<select id="btStrategy"><option value="rsiCross">Form RSI14 / EMA9 / WMA45</option><option id="btPriceEmaOption" value="priceEma">Giá cắt EMA9</option><option id="btPriceWmaOption" value="priceWma">Giá cắt WMA45</option></select></label>
+      <label>Chiều lệnh<select id="btDirection"><option value="both">Long + Short</option><option value="long">Chỉ Long</option><option value="short">Chỉ Short</option></select></label>
+      <label>Vốn ban đầu $<input id="btCapital" type="number" value="1000" min="1"/></label>
+      <label>Rủi ro/lệnh %<input id="btRisk" type="number" value="2" step="0.1" min="0.1"/></label>
+      <label>Stop Loss %<input id="btSL" type="number" value="1" step="0.1" min="0.1"/></label>
+      <label>TP theo Form RSI<input id="btTP" type="number" value="0" step="0.1" min="0" disabled title="Backtest đang TP theo form RSI ngược, không dùng TP %."/></label>
+      <label>Phí mỗi chiều %<input id="btFee" type="number" value="0.04" step="0.01" min="0"/></label>
+      <label>Backtest từ ngày<input id="btFrom" type="date"/></label>
+      <label>Đến ngày<input id="btTo" type="date"/></label>
+      <div class="bt-range-actions full"><button class="btn bt-range-preset" data-range="3M">3M</button><button class="btn bt-range-preset" data-range="6M">6M</button><button class="btn bt-range-preset" data-range="1Y">1Y</button><button class="btn bt-range-preset" data-range="2Y">2Y</button><button class="btn bt-range-preset" data-range="ALL">ALL</button></div>
+      <button id="runBacktest" class="btn primary full">Chạy backtest + vẽ lên chart</button>
+      <div class="bt-chart-actions full"><button id="btShowAll" class="btn">Hiện tất cả lệnh</button><button id="btReplay" class="btn">Replay trên chart</button><button id="btClearChart" class="btn">Xóa trên chart</button></div>
+      <div id="btReplayStatus" class="bt-status full">Chưa chạy backtest</div>
+    </div>
+    <div id="btSummary" class="bt-summary"></div>
+    <div class="bt-table-wrap"><table><thead><tr><th>#</th><th>Thời gian</th><th>Lệnh</th><th>Entry</th><th>Exit</th><th>KQ</th><th>PnL</th><th>Equity</th></tr></thead><tbody id="btTrades"></tbody></table></div>
+  </aside>
+</div>
+<script src="assets/js/app.js?v=20260627_no_tv_logo_v1"></script>
+
+
+
+
+<script>
+(function(){
+  const WATCHLIST_VISIBLE_KEY = 'xtb_watchlist_visible_v2';
+  const DEFAULTS = ['BTC','ETH','SOL','BNB'];
+  const API = 'https://api.binance.com';
+  const FAPI = 'https://fapi.binance.com';
+  const REFRESH_MS = 60000;
+  let refreshTimer = null;
+  function isVisible(){ return localStorage.getItem(WATCHLIST_VISIBLE_KEY) !== '0'; }
+  function setVisible(v){ try{ localStorage.setItem(WATCHLIST_VISIBLE_KEY, v ? '1' : '0'); }catch(e){} }
+  function getQuickList(){ return window.getQuickSymbols ? window.getQuickSymbols() : DEFAULTS.slice(); }
+  function normalizedCurrent(){
+    const raw = window.currentSymbol || (document.getElementById('symbolInput')?.value) || 'BTCUSDT';
+    return window.normalizeSymbolInput ? window.normalizeSymbolInput(raw) : String(raw||'').toUpperCase();
+  }
+  function setActivePair(sym){
+    if(sym && window.setSymbolAndLoad) window.setSymbolAndLoad(sym);
+  }
+  function notifyLayoutChanged(){
+    try{ if(window.resizeCharts) window.resizeCharts(); }catch(e){}
+    setTimeout(()=>window.dispatchEvent(new Event('resize')), 20);
+    setTimeout(()=>window.dispatchEvent(new Event('resize')), 120);
+  }
+  function applyVisibleState(){
+    const workspace = document.getElementById('workspace');
+    const toggle = document.getElementById('watchlistToggle');
+    const open = isVisible();
+    if(workspace) workspace.classList.toggle('watchlist-open', open);
+    if(toggle) toggle.textContent = open ? '▸ Coin' : '◂ Coin';
+    notifyLayoutChanged();
+  }
+  function isBtcDom(sym){ const s = String(sym||'').trim().toUpperCase(); return s === 'BTC.D' || s === 'BTCD' || s === 'BTCDOM' || s === 'BTCDOMUSDT' || s === 'BTC_DOMINANCE'; }
+  function cleanSym(sym){ const raw = String(sym||'').trim().toUpperCase(); if(isBtcDom(raw)) return ''; const s = raw.replace(/[^A-Z0-9]/g,'').replace(/USDT$/,''); return isBtcDom(s) ? '' : s; }
+  function watchDisplay(sym){ const label = cleanSym(sym); return label ? label + 'USDT' : ''; }
+  function removeSymbol(sym){
+    sym = cleanSym(sym);
+    if(!sym || DEFAULTS.includes(sym) || !window.getQuickSymbols || !window.saveQuickSymbols) return;
+    const list = window.getQuickSymbols().filter(s => cleanSym(s) !== sym);
+    window.saveQuickSymbols(list);
+    if(window.renderQuickSymbols) window.renderQuickSymbols();
+    renderWatchlistRows();
+  }
+  function formatLast(v){
+    const n = Number(v);
+    if(!isFinite(n)) return '--';
+    if(n >= 1000) return n.toLocaleString('en-US', {maximumFractionDigits: 1});
+    if(n >= 1) return n.toLocaleString('en-US', {maximumFractionDigits: 4});
+    return n.toLocaleString('en-US', {maximumFractionDigits: 6});
+  }
+  function formatPct(v){
+    const n = Number(v);
+    if(!isFinite(n)) return '--';
+    const sign = n > 0 ? '+' : '';
+    return sign + n.toFixed(2) + '%';
+  }
+  async function fetchRowData(sym){
+    const label = cleanSym(sym);
+    const symbol = label + 'USDT';
+    const [tickerRes, dailyRes] = await Promise.all([
+      fetch(`${API}/api/v3/ticker/price?symbol=${symbol}`),
+      fetch(`${API}/api/v3/klines?symbol=${symbol}&interval=1d&limit=1`)
+    ]);
+    if(!tickerRes.ok || !dailyRes.ok) throw new Error('fetch fail ' + symbol);
+    const ticker = await tickerRes.json();
+    const daily = await dailyRes.json();
+    const last = Number(ticker.price ?? ticker.lastPrice);
+    const open = Array.isArray(daily) && daily[0] ? Number(daily[0][1]) : NaN;
+    const pct = open ? ((last - open) / open) * 100 : NaN;
+    return {symbol: label, last, pct};
+  }
+  function watchItemTemplate(sym){
+    const label = cleanSym(sym);
+    const active = (window.normalizeSymbolInput ? window.normalizeSymbolInput(label) : label) === normalizedCurrent();
+    const removable = !DEFAULTS.includes(label);
+    return `<div class="watch-row ${active ? 'active' : ''}" data-sym="${label}">`
+      + `<button class="watch-row-main" type="button">`
+      + `<span class="watch-col sym">${watchDisplay(label)}</span>`
+      + `<span class="watch-col last loading">--</span>`
+      + `<span class="watch-col chg loading">--</span>`
+      + `</button>`
+      + (removable ? `<button class="watch-remove simple" type="button" data-remove="${label}" title="Xóa khỏi danh sách">×</button>` : '')
+      + `</div>`;
+  }
+  function renderWatchlistRows(){
+    const host = document.getElementById('watchlistItems');
+    if(!host) return;
+    const list = getQuickList().map(cleanSym).filter(Boolean);
+    host.innerHTML = `<div class="watchlist-table">`
+      + `<div class="watchlist-header"><span class="watch-col sym">Symbol</span><span class="watch-col last">Last</span><span class="watch-col chg">Chg%</span></div>`
+      + list.map(watchItemTemplate).join('')
+      + `</div>`;
+    host.querySelectorAll('.watch-row-main').forEach(btn => btn.addEventListener('click', ()=>{
+      const sym = btn.parentElement?.dataset?.sym || '';
+      if(sym) setActivePair(sym);
+    }));
+    host.querySelectorAll('.watch-remove').forEach(btn => btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      removeSymbol(btn.dataset.remove);
+    }));
+    loadWatchlistMarketData();
+  }
+  async function loadWatchlistMarketData(){
+    const rows = [...document.querySelectorAll('#watchlistItems .watch-row')];
+    await Promise.all(rows.map(async row => {
+      const sym = row.dataset.sym;
+      const lastEl = row.querySelector('.watch-col.last');
+      const chgEl = row.querySelector('.watch-col.chg');
+      try{
+        const data = await fetchRowData(sym);
+        if(lastEl){ lastEl.textContent = formatLast(data.last); lastEl.classList.remove('loading'); }
+        if(chgEl){ chgEl.textContent = Number.isFinite(data.pct) ? formatPct(data.pct) : 'CG'; chgEl.classList.remove('loading','up','down'); if(Number.isFinite(data.pct)) chgEl.classList.add(data.pct >= 0 ? 'up' : 'down'); }
+      }catch(err){
+        if(lastEl){ lastEl.textContent = '--'; lastEl.classList.remove('loading'); }
+        if(chgEl){ chgEl.textContent = '--'; chgEl.classList.remove('loading'); }
+      }
+    }));
+  }
+  function startRefresh(){
+    if(refreshTimer) clearInterval(refreshTimer);
+    refreshTimer = setInterval(loadWatchlistMarketData, REFRESH_MS);
+  }
+  function patchFunctions(){
+    if(window.renderQuickSymbols && !window.__watchlistPatchedRender){
+      const base = window.renderQuickSymbols;
+      window.renderQuickSymbols = function(){ const out = base.apply(this, arguments); try{ renderWatchlistRows(); }catch(e){} return out; };
+      window.__watchlistPatchedRender = true;
+    }
+    if(window.syncQuickSymbols && !window.__watchlistPatchedSync){
+      const base = window.syncQuickSymbols;
+      window.syncQuickSymbols = function(){ const out = base.apply(this, arguments); try{ renderWatchlistRows(); }catch(e){} return out; };
+      window.__watchlistPatchedSync = true;
+    }
+    if(window.setSymbolAndLoad && !window.__watchlistPatchedSet){
+      const base = window.setSymbolAndLoad;
+      window.setSymbolAndLoad = function(){ const out = base.apply(this, arguments); setTimeout(()=>{ try{ renderWatchlistRows(); }catch(e){} }, 50); return out; };
+      window.__watchlistPatchedSet = true;
+    }
+  }
+  function init(){
+    patchFunctions();
+    const toggle = document.getElementById('watchlistToggle');
+    const closeBtn = document.getElementById('watchlistClose');
+    if(toggle) toggle.addEventListener('click', () => { setVisible(!isVisible()); applyVisibleState(); });
+    if(closeBtn) closeBtn.addEventListener('click', () => { setVisible(false); applyVisibleState(); });
+    applyVisibleState();
+    renderWatchlistRows();
+    startRefresh();
+    document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) loadWatchlistMarketData(); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+
+<script>
+(function(){
+  const WIDTH_KEY='xtb_watchlist_width_v1';
+  const MIN_W=180, MAX_W=420, DEFAULT_W=240;
+  function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
+  function getSavedWidth(){ const n=parseInt(localStorage.getItem(WIDTH_KEY)||String(DEFAULT_W),10); return Number.isFinite(n)?clamp(n,MIN_W,MAX_W):DEFAULT_W; }
+  function applyWidth(w){ const val=clamp(parseInt(w,10)||DEFAULT_W,MIN_W,MAX_W); document.documentElement.style.setProperty('--watchlist-width', val+'px'); try{ localStorage.setItem(WIDTH_KEY, String(val)); }catch(e){} try{ if(window.resizeCharts) window.resizeCharts(); }catch(e){} setTimeout(()=>window.dispatchEvent(new Event('resize')), 30); }
+  function initWatchlistResize(){
+    const handle=document.getElementById('watchlistResizeHandle');
+    const workspace=document.getElementById('workspace');
+    if(!handle || !workspace) return;
+    applyWidth(getSavedWidth());
+    let dragging=false;
+    function onMove(e){
+      if(!dragging) return;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const rect = workspace.getBoundingClientRect();
+      const width = rect.right - clientX;
+      applyWidth(width);
+      document.body.classList.add('resizing-watchlist');
+      e.preventDefault();
+    }
+    function endDrag(){ if(!dragging) return; dragging=false; document.body.classList.remove('resizing-watchlist'); window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', endDrag); window.removeEventListener('touchmove', onMove, {passive:false}); window.removeEventListener('touchend', endDrag); }
+    function startDrag(e){ if(window.innerWidth<=760) return; dragging=true; document.body.classList.add('resizing-watchlist'); window.addEventListener('mousemove', onMove); window.addEventListener('mouseup', endDrag); window.addEventListener('touchmove', onMove, {passive:false}); window.addEventListener('touchend', endDrag); e.preventDefault(); }
+    handle.addEventListener('mousedown', startDrag);
+    handle.addEventListener('touchstart', startDrag, {passive:false});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', initWatchlistResize); else initWatchlistResize();
+})();
+</script>
+
+<script src="assets/js/mobile.js?v=20260627_no_tv_logo_v1"></script>
+
+</body>
+</html>

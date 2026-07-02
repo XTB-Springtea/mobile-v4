@@ -1,0 +1,8 @@
+Cập nhật brush 2026-06-25
+
+- Sửa nguyên nhân chính làm nét vẽ bị gấp khúc: khi lưu điểm brush, hệ thống có cả time và logical; bản cũ ưu tiên time nên x bị snap theo từng nến. Bản mới ưu tiên logical để giữ vị trí x dạng liên tục.
+- Khi rê chuột nhanh, tự nội suy điểm trung gian mật độ cao hơn nhưng không kéo lệch nét quá nhiều.
+- Render brush bằng đường cong quadratic qua midpoint, kết hợp lọc mượt nhiều vòng, tạo nét mềm gần kiểu TradingView Brush.
+- Tăng nhẹ độ dày nét và giữ lineCap/lineJoin bo tròn.
+- Áp dụng cho cả brush trên chart giá và RSI.
+- Thêm touch-action:none cho canvas để vẽ trên mobile mượt hơn.

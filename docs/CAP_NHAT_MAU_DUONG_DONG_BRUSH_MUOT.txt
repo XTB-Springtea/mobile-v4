@@ -1,0 +1,10 @@
+Cập nhật 2026-06-25
+
+- Horizontal Ray và Vertical Line dùng chung 3 màu của công cụ vẽ tự do: đỏ, xanh, cam.
+- Điểm bắt đầu vẽ Horizontal Ray có chấm tròn cùng màu.
+- Vertical Line có chấm tròn tại đúng điểm click ban đầu trên chart giá hoặc RSI.
+- Vertical Line vẫn dóng xuyên từ chart giá xuống RSI và giữ nhãn thời gian theo khung đang mở.
+- Nét brush/freehand được làm mượt hơn:
+  + dùng coalesced pointer events khi trình duyệt hỗ trợ;
+  + giảm ngưỡng lấy điểm khi rê chuột;
+  + vẽ lại bằng đường cong Bezier/Catmull-Rom thay vì nối gấp khúc từng điểm.

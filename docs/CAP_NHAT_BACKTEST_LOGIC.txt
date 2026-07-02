@@ -1,0 +1,33 @@
+XTB-Springtea - Cập nhật logic backtest
+
+Đã sửa logic backtest theo chiến lược RSI14/EMA9/WMA45:
+
+1. Form LONG
+- RSI14 cây trước nằm dưới hoặc bằng WMA45.
+- RSI14 cây hiện tại đóng cửa vượt lên WMA45.
+- EMA9 của RSI nằm trên WMA45.
+- RSI14 hiện tại tăng so với cây trước.
+
+2. Form SHORT
+- RSI14 cây trước nằm trên hoặc bằng WMA45.
+- RSI14 cây hiện tại đóng cửa cắt xuống WMA45.
+- EMA9 của RSI nằm dưới WMA45.
+- RSI14 hiện tại giảm so với cây trước.
+
+3. Thoát lệnh theo form ngược
+- LONG thoát khi xuất hiện form SHORT.
+- SHORT thoát khi xuất hiện form LONG.
+- Giá thoát là giá đóng cửa của cây nến xác nhận form ngược.
+
+4. Vào lại sau SL
+- LONG dính SL: nếu RSI vẫn nằm trên EMA9 thì vào lại LONG ở cây sau, SL đặt tại đáy cây nến bị SL.
+- SHORT dính SL: nếu RSI vẫn nằm dưới EMA9 thì vào lại SHORT ở cây sau, SL đặt tại đỉnh cây nến bị SL.
+
+5. Dời SL theo Fibo 0.5
+- Khi lệnh chạy thuận chiều khoảng 5%, SL được dời về mức Fibo 0.5 tính từ entry đến mức giá tốt nhất đã đạt.
+- LONG: dùng đỉnh tốt nhất sau entry.
+- SHORT: dùng đáy tốt nhất sau entry.
+
+6. Giao diện
+- Đổi tên chiến lược RSI thành: Form RSI14 / EMA9 / WMA45.
+- Ô TP % đổi thành TP theo Form RSI và bị khóa vì backtest này không dùng TP % cố định.

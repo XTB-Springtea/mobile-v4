@@ -1,0 +1,7 @@
+Cập nhật bản fix RSI không hiển thị
+
+1. Sửa vòng lặp resize: không còn quan sát trực tiếp priceChart/rsiChart, chỉ quan sát khung layout tổng.
+2. Ép panel RSI luôn visible/block khi khởi tạo và khi resize.
+3. Tự bật lại RSI14, RSI EMA9, RSI WMA45 trong bản build này để tránh localStorage cũ làm ẩn chỉ báo.
+4. Giữ đường gióng dọc giữa chart giá và RSI khi rê chuột.
+5. Giữ tỷ lệ chiều cao RSI theo khung chart, vẫn cho phép kéo thanh chia và lưu lại tỷ lệ mới.

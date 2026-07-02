@@ -1,0 +1,5 @@
+Cap nhat 2026-06-25
+- Sua cach hien thi moc thoi gian co dinh ben duoi chart, tranh loi toan bo hien thi 07:00 o khung D/W/M.
+- Khung W, 2W, M: hien thi moc nam.
+- Khung D, 2D, 3D: hien thi nam tai moc chuyen nam, cac moc khac hien thi thang viet tat tieng Anh.
+- Khung nho hon D: giu gio/phut khi zoom gan, dong thoi hien thi moc nam va thang tai cac diem chuyen nam/chuyen thang theo phong cach TradingView.

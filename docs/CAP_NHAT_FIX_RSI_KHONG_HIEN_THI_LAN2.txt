@@ -1,0 +1,15 @@
+CẬP NHẬT FIX RSI KHÔNG HIỂN THỊ - LẦN 2
+
+Nguyên nhân chính:
+- Đường gióng dọc giữa chart và RSI được thêm vào cuối .chart-layout.
+- CSS cũ dùng .chart-panel:last-child để định vị panel RSI.
+- Sau khi thêm đường gióng, panel RSI không còn là last-child nữa, nên CSS định vị RSI bị mất hiệu lực.
+
+Đã sửa:
+- Chuyển logic CSS định vị panel chart/RSI sang section.chart-panel:first-of-type và section.chart-panel:last-of-type.
+- Ép #rsiChart và panel RSI luôn có height, display, visibility hợp lệ.
+- Giữ nguyên chức năng đường gióng dọc, resize RSI, lưu tỷ lệ RSI và đồng bộ trục thời gian.
+
+Khuyến nghị khi kiểm tra:
+- Mở lại bằng trình duyệt ở tab ẩn danh hoặc Ctrl+F5 để xóa cache.
+- Nếu trước đó localStorage lưu trạng thái cũ, bấm Reset chart hoặc bật lại RSI14/EMA9/WMA45.

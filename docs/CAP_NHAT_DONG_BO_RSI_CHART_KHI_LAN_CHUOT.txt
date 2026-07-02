@@ -1,0 +1,7 @@
+CẬP NHẬT ĐỒNG BỘ RSI - CHART GIÁ KHI LĂN CHUỘT
+
+1. Sửa cơ chế đồng bộ visibleLogicalRange giữa chart giá và RSI.
+2. Không bỏ qua range mới khi lăn chuột liên tục; range mới được gom và áp dụng ở frame tiếp theo.
+3. Thêm hard-sync sau wheel/pointer để RSI và chart giá trở lại cùng vùng thời gian.
+4. Cố định minimumWidth trục giá bên phải cho cả chart giá và RSI để hạn chế lệch pixel theo trục thời gian.
+5. Giữ nguyên đường gióng dọc, resize RSI, lưu tỷ lệ RSI và backtest.
